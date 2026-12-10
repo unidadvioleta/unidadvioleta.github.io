@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad Violeta · Vende por catálogo en Lagos de Moreno</title>
+<meta name="claude:search" content="Página web de una sola hoja, pensada para celular, de un equipo de promotores independientes de productos para cocina en Lagos de Moreno. Explica cómo empezar a vender por catálogo, calcula la ganancia con un control deslizante, muestra la tienda con su horario y trae un formulario corto que abre WhatsApp. Colores violeta y magenta, letra grande y botones grandes.">
+<meta name="description" content="Vende por catálogo en Lagos de Moreno con Unidad Violeta, promotores independientes Tupperware: ganas hasta el 30% de lo que vendes y empiezas desde $699 en producto, sin cuota de inscripción. Tienda en el Centro.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Vende por catálogo con alguien de aquí · Unidad Violeta">
+<meta property="og:description" content="Ganas hasta el 30% de lo que vendes. Sin cuota de inscripción: empiezas desde $699 en producto. Tienda en el Centro de Lagos de Moreno.">
+<!-- og:image: poner aquí la foto de la tienda cuando esté publicada, 1200x630 -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Unidad Violeta, promotores independientes Tupperware",
+"description":"Tienda de promotores independientes Tupperware en el Centro de Lagos de Moreno. Venta por catálogo y reclutamiento de vendedoras.",
+"telephone":"+52 474 142 1203","email":"unidadvioleta.lagos@gmail.com",
+"address":{"@type":"PostalAddress","streetAddress":"Calle Miguel Leandro Guerra 87, Centro","addressLocality":"Lagos de Moreno","addressRegion":"Jalisco","addressCountry":"MX"},
+"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"11:00","closes":"13:30"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"17:00","closes":"19:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"11:00","closes":"13:30"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"14:00"}],
+"areaServed":["Lagos de Moreno","San Juan de los Lagos","Ojuelos de Jalisco"],
+"sameAs":["https://www.facebook.com/profile.php?id=61585860220923"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y clara, como una vecina que te explica en el mostrador; nada de promesas.
+   IDEA: la tarjeta de presentación de la tienda del Centro, con el catálogo abierto.
+   PICTURE: foto real grande de la tienda (la sube Juan Carlos), enmarcada como un aparador con toldo.
+   COLOUR and TYPE: morado #3d1a5b dominante, magenta #c2185b de acento, lila claro de apoyo; Nunito redonda y legible.
+   LAYOUT: una sola columna en celular; bandas a todo lo ancho; WhatsApp siempre a la mano. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#160b22);--ink:light-dark(#22122f,#f3ecf8);--soft:light-dark(#57475f,#cdbfd8);
+--mor:#3d1a5b;--mag:#c2185b;--lila:light-dark(#f4ecfa,#24133a);--line:light-dark(#e3d4ee,#3a2652);--card:light-dark(#fff,#1d0f2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,5vw,40px);font-weight:900}h3{font-size:21px;font-weight:800}
+.band{padding:clamp(36px,6vw,72px) max(5vw,18px)}.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font:800 18px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f7a8c9;outline-offset:3px}
+.wa{background:#1d8f4e;color:#fff}.mg{background:var(--mag);color:#fff}
+.sub{color:var(--soft);max-width:38em;margin:0 0 22px}.fine{font-size:14px;opacity:.8;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--mor);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px Nunito,sans-serif;text-decoration:none;color:#fff}
+.logo small{display:block;font:600 12px "Nunito Sans",sans-serif;opacity:.85;line-height:1.2}
+.top .btn{min-height:44px;padding:0 16px;font-size:16px}
+.nav{display:none;gap:22px;margin-left:auto;margin-right:8px}.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;opacity:.9;padding:10px 2px}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:980px){.nav{display:flex}}
+</style>
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Unidad Violeta, inicio">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#c2185b"/><path d="M11 12l9 17 9-17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Unidad Violeta<small>promotores independientes Tupperware</small></span>
+  </a>
+  <nav class="nav" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#mitos">Dudas</a><a href="#tienda">Tienda</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn wa js-wa" href="https://wa.me/524741421203" data-msg="Hola, vengo de su página web y quiero información">WhatsApp</a>
+</header>
+<style>.promo{background:var(--mag);color:#fff;text-align:center;padding:9px 16px;font-weight:700;font-size:16px}</style>
+<div class="promo" id="promo" hidden></div>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--mor) 0%,#5a2380 55%,var(--mag) 130%);color:#fff}
+.hero .wrap{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}}
+.hero h1{font-size:clamp(36px,6.4vw,56px);font-weight:900}
+.hero p.lead{font-size:clamp(18px,2.4vw,21px);max-width:34em;opacity:.95;margin:0 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.pills li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{margin:18px 0 0;font-size:15px;opacity:.85}.trust a{color:#fff}.ctas .ghost{background:#fff;color:var(--mor)}
+.foto{position:relative;margin:0;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,rgba(255,255,255,.03) 14px 28px),#4a1f6e;border:3px solid rgba(255,255,255,.35);box-shadow:0 24px 50px -20px rgba(0,0,0,.55);display:grid;place-items:center;text-align:center;color:#fff}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto .ph{padding:34px 20px 60px;max-width:26em}.foto .ph b{display:block;font:900 22px Nunito,sans-serif;margin:8px 0 4px}.foto .ph span{font-size:15px;opacity:.85}
+.awning{position:absolute;top:0;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,#c2185b 0 28px,#e8e0ef 28px 56px);z-index:1}
+.tag{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--mor);font:800 15px Nunito,sans-serif;padding:8px 14px;border-radius:12px;z-index:1}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Vende por catálogo con alguien de aquí que te enseña</h1>
+      <p class="lead">Somos Unidad Violeta, promotores independientes Tupperware con tienda en el Centro de Lagos de Moreno. Te explicamos todo desde cero y te acompañamos en tus primeros pedidos.</p>
+      <ul class="pills"><li>Ganas hasta el 30%</li><li>Sin cuota de inscripción</li><li>Empiezas desde $699 en producto</li><li>Vendes cuando tú quieras</li></ul>
+      <div class="ctas">
+        <a class="btn mg" href="#empieza">Quiero empezar</a>
+        <a class="btn ghost" href="#como">¿Cómo funciona?</a>
+      </div>
+      <p class="trust"><a href="#tienda">Tienda en Calle Miguel Leandro Guerra 87, Centro</a> · de lunes a sábado</p>
+    </div>
+    <figure class="foto" data-slot="anaqueles">
+      <div class="awning" aria-hidden="true"></div>
+      <div class="ph"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.6-2.5h4.8L16 6"/></svg><b>Aquí va la foto de los anaqueles</b><span>Foto real de la tienda, de día y sin personas.</span></div>
+      <figcaption class="tag">Tienda en el Centro de Lagos</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px;counter-reset:s}
+.step{background:var(--lila);border-radius:20px;padding:24px 22px 22px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--mag);color:#fff;font:900 22px Nunito,sans-serif;margin-bottom:12px}
+.step p{margin:0;color:var(--soft)}
+</style>
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Así funciona</h2>
+    <p class="sub">Vendes productos para la cocina y el hogar (recipientes, termos, botellas) a tu familia, amigas y compañeros de trabajo, en persona o por WhatsApp.</p>
+    <div class="steps">
+      <div class="step"><h3>Enseñas el catálogo</h3><p>A tu familia, vecinas y compañeras de trabajo. Te damos catálogos e imágenes para tus estados.</p></div>
+      <div class="step"><h3>Tomas el pedido</h3><p>Lo pides con nosotros. Lo que se pide en la semana llega a la tienda el jueves siguiente.</p></div>
+      <div class="step"><h3>Entregas y cobras</h3><p>Recoges en la tienda, entregas en mano y cobras en efectivo o transferencia. Tú decides cuánto y cuándo.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.nums{background:var(--mor);color:#fff}
+.calc{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);background:rgba(255,255,255,.07);border-radius:22px;padding:clamp(20px,3.5vw,32px);margin-bottom:30px}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.calc label{font-weight:700;display:block;margin-bottom:10px;font-size:18px}
+.calc output{display:block}
+.amt{font:900 clamp(30px,5vw,40px)/1.1 Nunito,sans-serif;white-space:nowrap}
+.res{background:#fff;color:var(--mor);border-radius:18px;padding:20px 22px}
+.res .big{font:900 clamp(48px,9vw,72px)/1 Nunito,sans-serif;white-space:nowrap;color:var(--mag);display:block}
+.res p{margin:8px 0 0;font-size:15px;color:#57475f}
+input[type=range]{width:100%;height:44px;accent-color:#f06ca3;cursor:pointer}
+.ngrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.n{border-top:4px solid var(--mag);padding-top:16px}
+.n .big{font:900 clamp(40px,6vw,56px)/1 Nunito,sans-serif;display:block;margin-bottom:8px;white-space:nowrap}
+.n p{margin:0;opacity:.92}
+.kits{margin-top:30px;background:rgba(255,255,255,.08);border-radius:18px;padding:18px 20px}
+.kits table{width:100%;border-collapse:collapse;font-size:16px}
+.kits th,.kits td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.18);vertical-align:top}
+.kits th{font-weight:800}.kits td.p{white-space:nowrap;text-align:right;font-weight:800}
+@media(max-width:600px){.kits table{font-size:15px}.kits thead{display:none}.kits tr{display:grid;grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}.kits td{border:0;padding:2px 0}.kits td.d{grid-column:1/-1;opacity:.85}}
+</style>
+<section class="band nums" id="numeros">
+  <div class="wrap">
+    <h2>Lo que necesitas saber, claro</h2>
+    <div class="calc">
+      <div>
+        <label for="venta">Si vendes, a precio de catálogo…</label>
+        <output class="amt" id="vOut" for="venta">$2,000</output>
+        <input type="range" id="venta" min="500" max="6000" step="100" value="2000" aria-describedby="calcNota">
+      </div>
+      <div class="res" aria-live="polite">
+        <span>te quedan hasta</span>
+        <span class="big" id="gOut">$600</span>
+        <p id="calcNota">Es el 30% de lo que vendes. Algunas líneas, como cuchillos, sartenes y termos metálicos, dejan menos. Lo que ganes depende de lo que vendas; no es un monto garantizado.</p>
+      </div>
+    </div>
+    <div class="ngrid">
+      <div class="n"><span class="big">30%</span><p>Ganas hasta el 30% de lo que vendes a precio de catálogo.</p></div>
+      <div class="n"><span class="big">$699</span><p>Sin cuota de inscripción: empiezas con un primer pedido desde $699, y esos $699 son producto.</p></div>
+      <div class="n"><span class="big">3 regalos</span><p>Con el Pasaporte al Éxito puedes ganar productos de regalo en tus tres primeros pedidos.</p></div>
+    </div>
+    <div class="kits">
+      <h3>Formas de empezar</h3>
+      <table>
+        <thead><tr><th>Opción</th><th>Qué incluye</th><th style="text-align:right">Cuánto</th></tr></thead>
+        <tbody>
+          <tr><td>Recluta Exprés</td><td class="d">Tu primer pedido es producto del catálogo, sin kit de ingreso.</td><td class="p">desde $699</td></tr>
+          <tr><td>Eco Kit</td><td class="d">3 botellas Eco Twist de 1 L, 2 catálogos y guía de sellos y tapas.</td><td class="p">$699</td></tr>
+          <tr><td>Kit Experiencias</td><td class="d">Producto, 5 catálogos, guía de sellos y tapas y bolsa.</td><td class="p">$1,399</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Condiciones del catálogo vigente; pueden cambiar. Te confirmamos todo por WhatsApp antes de empezar.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.myths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.myth{background:var(--lila);border-radius:20px;padding:20px 22px}
+.myth .m{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.myth q{display:block;font:800 20px/1.25 Nunito,sans-serif;color:var(--ink);margin-bottom:10px;quotes:"“" "”"}
+.myth p{margin:0}.myth b{color:var(--mag)}
+</style>
+<section class="band" id="mitos">
+  <div class="wrap">
+    <h2>Lo que mucha gente cree, y no es así</h2>
+    <p class="sub">Estas son las dudas que más escuchamos en la tienda.</p>
+    <div class="myths">
+      <div class="myth"><span class="m">Lo que se cree</span><q>Tengo que vender cada mes</q><p><b>No.</b> Vendes cuando tengas pedidos. Si un mes no puedes, descansas y regresas cuando quieras.</p></div>
+      <div class="myth"><span class="m">Lo que se cree</span><q>Hay que pagar inscripción</q><p><b>No.</b> No hay cuota de inscripción: empiezas con un pedido desde $699 y eso es producto.</p></div>
+      <div class="myth"><span class="m">Lo que se cree</span><q>Necesito experiencia vendiendo</q><p><b>No.</b> Te enseñamos desde cero y te acompañamos en tus primeros pedidos.</p></div>
+      <div class="myth"><span class="m">Lo que se cree</span><q>Necesito mucho tiempo</q><p><b>No.</b> Vendes en tus tiempos: a tu familia, en tu trabajo o por WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:18px}
+.checks li::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--mag) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;margin-top:2px}
+</style>
+<section class="band" id="acompanamos">
+  <div class="wrap two">
+    <div>
+      <h2>No empiezas sola</h2>
+      <p class="sub">No necesitas haber vendido antes. Te enseñamos paso a paso.</p>
+      <ul class="checks">
+        <li>Te explicamos desde cero, sin prisas y sin compromiso.</li>
+        <li>No tienes que vender cada mes: vendes cuando tengas pedidos y descansas cuando lo necesites.</li>
+        <li>Grupo de WhatsApp con otras vendedoras de la región.</li>
+        <li>Imágenes listas para tus estados de WhatsApp.</li>
+        <li>Tienda en Lagos para ver y tocar los productos y recoger tus pedidos.</li>
+        <li>Atendemos a vendedoras de Lagos, San Juan de los Lagos, Ojuelos y los Altos de Jalisco.</li>
+      </ul>
+    </div>
+    <figure class="foto" style="background-color:var(--mor)" data-slot="mostrador">
+      <div class="ph"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.6-2.5h4.8L16 6"/></svg><b>Aquí va la foto del mostrador o la zona de ofertas</b><span>Sin personas.</span></div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.otro{background:var(--mor);color:#fff}
+.otro .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
+.otro h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px}.otro p{margin:0;opacity:.9;max-width:36em}
+.otro .btn{background:#fff;color:var(--mor)}
+</style>
+<section class="band otro" id="otro-catalogo" style="padding-block:clamp(28px,4vw,44px)">
+  <div class="wrap">
+    <div><h2>¿Ya vendes otro catálogo?</h2><p>Suma Tupperware a lo que ya ofreces. Tus clientas ya te conocen y los pedidos pueden ir juntos en tu misma ruta.</p></div>
+    <a class="btn js-wa" href="https://wa.me/524741421203" data-msg="Hola, ya vendo otro catálogo y quiero saber cómo sumar Tupperware">Quiero sumarlo</a>
+  </div>
+</section>
+
+<style>
+.next{list-style:none;padding:0;margin:0 auto 28px;max-width:860px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:n}
+.next li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px}
+.next li::before{counter-increment:n;content:"Paso " counter(n);display:block;font:800 14px Nunito,sans-serif;color:var(--mag);margin-bottom:2px}
+.next-h{text-align:center;font-size:clamp(24px,4vw,32px)}
+</style>
+<style>
+.form-band{background:var(--lila)}
+.formcard{background:var(--card);border-radius:24px;padding:clamp(22px,4vw,36px);max-width:620px;margin:0 auto;box-shadow:0 20px 50px -30px rgba(61,26,91,.45);border:1px solid var(--line)}
+label.l,.l{display:block;font-weight:700;margin:0 0 8px}
+.field{margin-bottom:20px}
+input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sans",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border:2px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;background:var(--bg)}
+.chips input:checked+label{background:var(--mor);border-color:var(--mor);color:#fff}
+.chips input:focus-visible+label{outline:3px solid #f7a8c9;outline-offset:2px}
+#otroBox{display:none;margin-top:10px}#otroBox.show{display:block}
+.err{color:#c8003f;font-size:15px;font-weight:700;margin-top:6px;display:none}
+.field.bad .err{display:block}.field.bad input[type=text],.field.bad input[type=tel]{border-color:#c8003f}
+.avisoS{font-size:14px;color:var(--soft);background:var(--lila);border-radius:12px;padding:12px 14px;margin:0 0 16px;line-height:1.5}
+.sendbtn{width:100%}
+.done{display:none;text-align:center}.done.show{display:block}
+.done h3{font-size:26px}
+</style>
+<section class="band form-band" id="empieza">
+  <div class="wrap">
+    <h2 class="next-h">Qué pasa después de escribirnos</h2>
+    <ol class="next">
+      <li>Paty te contesta por WhatsApp en horario de tienda.</li>
+      <li>Te explicamos con calma y resolvemos tus dudas, sin compromiso.</li>
+      <li>Si decides empezar, haces tu primer pedido desde $699.</li>
+      <li>Llega a la tienda el jueves siguiente y empiezas a vender.</li>
+    </ol>
+    <div class="formcard">
+      <div id="formbox">
+        <h2>Déjanos tus datos y te escribimos</h2>
+        <p class="sub">Son tres datos. Al enviarlos se abre WhatsApp con tu mensaje ya escrito.</p>
+        <form id="f" novalidate>
+          <div class="field" id="f-nombre"><label class="l" for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej. Lupita" maxlength="60"><div class="err">Escribe tu nombre.</div></div>
+          <div class="field" id="f-muni"><span class="l" id="muniLbl">¿De dónde eres?</span>
+            <div class="chips" role="radiogroup" aria-labelledby="muniLbl">
+              <input type="radio" name="muni" id="m1" value="Lagos de Moreno"><label for="m1">Lagos</label>
+              <input type="radio" name="muni" id="m2" value="San Juan de los Lagos"><label for="m2">San Juan</label>
+              <input type="radio" name="muni" id="m3" value="Ojuelos"><label for="m3">Ojuelos</label>
+              <input type="radio" name="muni" id="m4" value="Otro"><label for="m4">Otro</label>
+            </div>
+            <div id="otroBox"><label class="l" for="otro" style="font-weight:600">¿Cuál?</label><input id="otro" type="text" placeholder="Ej. Encarnación de Díaz" maxlength="50"></div>
+            <div class="err">Escoge de dónde eres.</div></div>
+          <div class="field" id="f-tel"><label class="l" for="whatsapp">Tu WhatsApp (10 dígitos)</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="474 123 4567" maxlength="16"><div class="err">Revisa tu número: deben ser 10 dígitos.</div></div>
+          <div class="field"><span class="l" id="intLbl">Me interesa…</span>
+            <div class="chips" role="radiogroup" aria-labelledby="intLbl">
+              <input type="radio" name="interes" id="i1" value="Vender" checked><label for="i1">Vender</label>
+              <input type="radio" name="interes" id="i2" value="Comprar"><label for="i2">Comprar</label>
+              <input type="radio" name="interes" id="i3" value="Solo información"><label for="i3">Solo información</label>
+            </div></div>
+          <p class="avisoS"><strong>Aviso de privacidad simplificado.</strong> Unidad Violeta, promotores independientes Tupperware (Calle Miguel Leandro Guerra 87, Centro, Lagos de Moreno, Jalisco), usará tu nombre, municipio y WhatsApp solo para contactarte y darte información sobre vender o comprar por catálogo. No pedimos datos sensibles ni compartimos tus datos con nadie. Lee el <a href="#aviso">aviso de privacidad completo</a>.</p>
+          <button class="btn mg sendbtn" type="submit">Enviar y abrir WhatsApp</button>
+        </form>
+      </div>
+      <div class="done" id="done" aria-live="polite">
+        <h3>¡Listo, <span id="dn"></span>!</h3>
+        <p class="sub" style="margin-inline:auto">Si WhatsApp no se abrió solo, toca el botón para mandarnos tu mensaje. Paty te contesta en horario de tienda.</p>
+        <a class="btn wa" id="dwa" href="https://wa.me/524741421203">Abrir WhatsApp</a>
+        <p class="fine">Si no se abre, escríbenos al 474 142 1203.</p>
+        <div style="border-top:1px solid var(--line);margin-top:22px;padding-top:18px">
+          <p style="margin:0 0 10px;font-weight:700">¿Conoces a alguien a quien le interese?</p>
+          <a class="btn js-share" href="https://wa.me/" style="background:var(--lila);color:var(--ink)">Compártele esta página</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:6px}
+.why div{border:2px solid var(--line);border-radius:18px;padding:18px}
+.why b{display:block;font:800 19px Nunito,sans-serif;margin-bottom:4px}
+.why p{margin:0;color:var(--soft)}
+</style>
+<section class="band" id="comprar">
+  <div class="wrap">
+    <h2>¿Solo quieres comprar?</h2>
+    <p class="sub">También te atendemos. Esto es lo que tienes con nosotras y no en una tienda en línea:</p>
+    <div class="why">
+      <div><b>Entrega en mano</b><p>Recoges en la tienda o con tu vendedora de confianza.</p></div>
+      <div><b>Pagas como prefieras</b><p>Efectivo o transferencia.</p></div>
+      <div><b>Asesoría</b><p>Te ayudamos a escoger el regalo o el recipiente que necesitas.</p></div>
+      <div><b>Ofertas de la tienda</b><p>Ofertas propias y piezas que ya no vienen en catálogo. Las publicamos cada semana en <a href="https://www.facebook.com/profile.php?id=61585860220923">Facebook</a>.</p></div>
+    </div>
+    <p style="margin:22px 0 0"><a class="btn mg js-wa" href="https://wa.me/524741421203" data-msg="Hola, quiero ver el catálogo vigente">Pídenos el catálogo por WhatsApp</a></p>
+  </div>
+</section>
+
+<style>
+.store{background:var(--lila)}
+.store .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.store .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.hours{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0 18px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:12px}
+.addr{font-size:19px;font-weight:700;margin:0 0 4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links .btn{background:var(--card);color:var(--ink);min-height:48px;font-size:16px;border:2px solid var(--line)}
+</style>
+<section class="band store" id="tienda">
+  <div class="wrap">
+    <figure class="foto" style="background-color:var(--mor)" data-slot="fachada">
+      <div class="ph"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.6-2.5h4.8L16 6"/></svg><b>Aquí va la foto de la fachada con el 87</b><span>De día, que se lea el número.</span></div>
+    </figure>
+    <div>
+      <h2>Visítanos en la tienda</h2>
+      <p class="addr">Calle Miguel Leandro Guerra 87, Centro</p>
+      <p class="sub" style="margin-bottom:10px">Lagos de Moreno, Jalisco.</p>
+      <table class="hours" aria-label="Horario de la tienda">
+        <tr><td>Lunes, martes, jueves y viernes</td><td>11:00–1:30 · 5:00–7:00</td></tr>
+        <tr><td>Miércoles</td><td>11:00–1:30</td></tr>
+        <tr><td>Sábado</td><td>11:00–2:00</td></tr>
+        <tr><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+      <div class="links">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Calle+Miguel+Leandro+Guerra+87+Centro+Lagos+de+Moreno+Jalisco">Cómo llegar</a>
+        <a class="btn" href="https://g.page/r/CQcDxjzk4GsmEAE/review">Déjanos tu reseña</a>
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61585860220923">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font:800 19px Nunito,sans-serif;padding:14px 34px 14px 0;list-style:none;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;color:var(--mag)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--soft);max-width:44em}
+</style>
+<section class="band faq" id="preguntas">
+  <div class="wrap" style="max-width:820px">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Necesito experiencia?</summary><p>No. Te explicamos desde cero cómo enseñar el catálogo, tomar pedidos y cobrar. Si tienes dudas, nos escribes.</p></details>
+    <details><summary>¿Cuánto cuesta empezar?</summary><p>No pagas cuota de inscripción. Empiezas con un primer pedido desde $699 en productos del catálogo, o con el Eco Kit de $699. Te decimos cuál te conviene según lo que quieras vender.</p></details>
+    <details><summary>¿Cuánto voy a ganar?</summary><p>Ganas hasta el 30% de lo que vendes. Lo que ganes depende de lo que vendas: no hay montos fijos ni garantizados.</p></details>
+    <details><summary>¿Qué papeles necesito?</summary><p>Te explicamos los requisitos por WhatsApp, paso a paso, cuando decidas empezar.</p></details>
+    <details><summary>¿Cuándo llegan los pedidos?</summary><p>Los pedidos llegan a la tienda los jueves. Lo que se pide durante la semana llega el jueves siguiente.</p></details>
+    <details><summary>¿Dónde recojo mis pedidos?</summary><p>En la tienda del Centro de Lagos, desde el jueves en que llegan. Si vives en otro municipio, te explicamos por WhatsApp cómo le hacemos.</p></details>
+    <details><summary>¿Puedo vender si no vivo en Lagos?</summary><p>Sí. Trabajamos con vendedoras de Lagos, San Juan de los Lagos, Ojuelos y los Altos de Jalisco. Escríbenos y te explicamos cómo funciona en tu municipio.</p></details>
+    <details><summary>¿Tupperware sigue en México?</summary><p>Sí. En 2026 la operación de Tupperware en México y Latinoamérica pasó a manos de la empresa mexicana Betterware de México, y la venta por catálogo continúa con su fábrica en México.</p></details>
+    <details><summary>¿Tengo que vender cada mes?</summary><p>No. No tienes que vender cada mes. Puedes vender un mes, descansar el tiempo que necesites y regresar cuando tengas pedidos. Tú decides cuándo.</p></details>
+    <details><summary>¿Puedo solo comprar?</summary><p>Claro. Ven a la tienda o escríbenos por WhatsApp y te ayudamos a escoger.</p></details>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--mor);color:#fff;font-size:15px}
+.foot .wrap{display:grid;gap:18px}
+.foot details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.foot details p,.foot details li{opacity:.88;max-width:60em}.foot details p{margin:0 0 10px}
+.foot details ul{margin:0 0 10px;padding-left:20px}
+.legal{opacity:.75;font-size:14px;margin:0}
+.flinks{margin:0;font-weight:700}.flinks a{color:#fff;display:inline-block;padding:8px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:10px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);transition:transform .25s}
+.bar.hide{transform:translateY(110%)}
+.bar .mg{flex:1;min-height:50px}.bar .wa{flex:0 0 54px;width:54px;min-height:50px;padding:0}
+@media(min-width:860px){.bar{display:none}}
+@media(max-width:859px){body{padding-bottom:74px}}
+.ga-only{display:none}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div><strong style="font:900 20px Nunito,sans-serif">Unidad Violeta</strong><br>Promotores independientes Tupperware · Lagos de Moreno, Jalisco<br>WhatsApp 474 142 1203 · unidadvioleta.lagos@gmail.com</div>
+    <p class="flinks"><a href="https://www.google.com/maps/search/?api=1&query=Calle+Miguel+Leandro+Guerra+87+Centro+Lagos+de+Moreno+Jalisco">Cómo llegar</a> · <a href="https://www.facebook.com/profile.php?id=61585860220923">Facebook</a> · <a href="https://g.page/r/CQcDxjzk4GsmEAE/review">Reseñas en Google</a></p>
+    <details id="aviso"><summary>Aviso de privacidad completo</summary>
+      <p><strong>Quién es responsable.</strong> Unidad Violeta, promotores independientes Tupperware, con domicilio en Calle Miguel Leandro Guerra 87, Centro, Lagos de Moreno, Jalisco.</p>
+      <p><strong>Qué datos pedimos.</strong> Nombre, municipio, número de WhatsApp y si te interesa vender, comprar o solo información. No pedimos datos sensibles.</p>
+      <p><strong>Para qué los usamos.</strong></p>
+      <ul><li>Contactarte por WhatsApp para darte la información que pediste sobre vender o comprar por catálogo (finalidad principal).</li><li>Saber por qué medio nos conociste, para mejorar nuestra publicidad (finalidad secundaria). Si no quieres que la usemos, avísanos al WhatsApp o al correo.</li></ul>
+      <p class="ga-only" id="gaNote"><strong>Contador de visitas.</strong> Esta página usa Google Analytics para contar visitas y saber qué botones se usan, sin pedirte datos personales.</p>
+      <p><strong>Con quién los compartimos.</strong> Con nadie. Se guardan en una hoja privada a la que solo tiene acceso Unidad Violeta.</p>
+      <p><strong>Tus derechos.</strong> Puedes pedir en cualquier momento ver tus datos, corregirlos, que los borremos u oponerte a que los usemos, y retirar tu consentimiento. Escribe a unidadvioleta.lagos@gmail.com o al WhatsApp 474 142 1203 con tu nombre y lo que necesitas; te contestamos por el mismo medio.</p>
+      <p><strong>Cambios.</strong> Si cambia este aviso, lo publicaremos en esta página. Última actualización: [fecha de publicación].</p>
+    </details>
+    <p class="legal">Tupperware es una marca registrada de su titular. Unidad Violeta es un equipo de promotores independientes y no es una tienda oficial de la marca.</p>
+  </div>
+</footer>
+<nav class="bar" id="bar" aria-label="Acciones rápidas">
+  <a class="btn mg" href="#empieza">Quiero empezar</a>
+  <a class="btn wa js-wa" href="https://wa.me/524741421203" data-msg="Hola, vengo de su página web y quiero información" aria-label="Escríbenos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+</nav>
+
+<script>
+{
+  // Número del negocio (formato internacional para wa.me)
+  const WA = '524741421203';
+  // Dirección de la Apps Script de la hoja de Google (se pega en enero). Vacío = solo abre WhatsApp.
+  const SHEET_URL = '';
+
+  // Origen: cada link compartido lleva ?origen=fb / google / qr / estados. WhatsApp no recibe ese dato,
+  // así que se agrega al final del mensaje como palabra clave (WEB-FB, WEB-GOOGLE…).
+  let origen = 'directo';
+  try { const o = new URLSearchParams(location.search).get('origen'); if (o) origen = o.slice(0, 20).replace(/[^\w-]/g, ''); } catch (e) {}
+  const clave = 'WEB' + (origen === 'directo' ? '' : '-' + origen.toUpperCase());
+
+  // Aviso de temporada arriba de la página (vacío = no se muestra). Ej.: 'Enero: empieza el año con tu propio ingreso'
+  const AVISO = '';
+  // Google Analytics 4 (vacío = apagado). Ej.: 'G-XXXXXXX'
+  const GA_ID = '';
+
+  const track = (n, p) => { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} };
+  if (GA_ID) {
+    try {
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', GA_ID);
+      document.getElementById('gaNote').style.display = 'block';
+    } catch (e) {}
+  }
+  if (AVISO) { const pr = document.getElementById('promo'); pr.textContent = AVISO; pr.hidden = false; }
+
+  const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t + ' (' + clave + ')');
+  for (const a of document.querySelectorAll('.js-wa')) a.href = waLink(a.dataset.msg || 'Hola');
+
+  // Compartir la página con una amiga (llega marcada como origen=amiga)
+  const base = location.href.split(/[?#]/)[0];
+  for (const a of document.querySelectorAll('.js-share'))
+    a.href = 'https://wa.me/?text=' + encodeURIComponent('Mira, aquí explican cómo vender por catálogo con Unidad Violeta en Lagos de Moreno: ' + base + '?origen=amiga');
+
+  // Medición de clics a WhatsApp (solo si GA está prendido)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="wa.me"]'); if (!a) return;
+    track(a.classList.contains('js-share') ? 'compartir_pagina' : 'clic_whatsapp', { lugar: (a.closest('section,header,nav,footer') || {}).id || 'otro' });
+  });
+
+  // Barra fija del celular: se esconde arriba y en el formulario
+  const bar = document.getElementById('bar');
+  const vis = new Set();
+  const io = new IntersectionObserver(es => { for (const x of es) x.isIntersecting ? vis.add(x.target) : vis.delete(x.target); bar.classList.toggle('hide', vis.size > 0); });
+  for (const el of [document.querySelector('.hero .ctas'), document.getElementById('empieza')]) if (el) io.observe(el);
+
+  // Calculadora: 30% de lo vendido
+  const r = document.getElementById('venta'), vOut = document.getElementById('vOut'), gOut = document.getElementById('gOut');
+  const fmt = n => '$' + Math.round(n).toLocaleString('es-MX');
+  const calc = () => { const v = +r.value; vOut.textContent = fmt(v); gOut.textContent = fmt(v * 0.3); };
+  let usado = false;
+  r.addEventListener('input', () => { calc(); if (!usado) { usado = true; track('uso_calculadora'); } }); calc();
+
+  // Formulario
+  const f = document.getElementById('f');
+  const otroBox = document.getElementById('otroBox');
+  for (const m of f.querySelectorAll('input[name=muni]')) m.addEventListener('change', () => {
+    otroBox.classList.toggle('show', m.value === 'Otro' && m.checked);
+    document.getElementById('f-muni').classList.remove('bad');
+    if (m.value === 'Otro') document.getElementById('otro').focus();
+  });
+  const mark = (id, bad) => document.getElementById(id).classList.toggle('bad', bad);
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value.trim();
+    const sel = f.querySelector('input[name=muni]:checked');
+    let municipio = sel ? sel.value : '';
+    if (municipio === 'Otro') municipio = document.getElementById('otro').value.trim();
+    const tel = document.getElementById('whatsapp').value.replace(/\D/g, '').replace(/^521?(?=\d{10}$)/, '');
+    const interes = (f.querySelector('input[name=interes]:checked') || {}).value || 'Vender';
+    mark('f-nombre', !nombre); mark('f-muni', !municipio); mark('f-tel', tel.length !== 10);
+    if (!nombre || !municipio || tel.length !== 10) { f.querySelector('.bad input')?.focus(); return; }
+
+    const datos = { fecha: new Date().toLocaleString('es-MX'), nombre, municipio, whatsapp: tel, interes, origen };
+    if (SHEET_URL) { try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(datos) }); } catch (err) {} }
+
+    const msg = interes === 'Vender'
+      ? `Hola, soy ${nombre} de ${municipio}. Vengo de su página web y quiero saber cómo empezar a vender.`
+      : interes === 'Comprar'
+        ? `Hola, soy ${nombre} de ${municipio}. Vengo de su página web y quiero comprar.`
+        : `Hola, soy ${nombre} de ${municipio}. Vengo de su página web y quiero información.`;
+    track('formulario_enviado', { municipio, interes, origen });
+    document.getElementById('dn').textContent = nombre;
+    document.getElementById('dwa').href = waLink(msg);
+    document.getElementById('formbox').style.display = 'none';
+    const d = document.getElementById('done'); d.classList.add('show');
+    d.scrollIntoView({ block: 'center' });
+    // En la página publicada, WhatsApp se abre solo; dentro de una vista previa se queda el botón
+    let enMarco = true; try { enMarco = window.top !== window.self; } catch (err) {}
+    if (!enMarco) setTimeout(() => { location.href = document.getElementById('dwa').href; }, 700);
+  });
+
+  // Formato del teléfono mientras escribe: 474 123 4567
+  const telIn = document.getElementById('whatsapp');
+  telIn.addEventListener('input', () => {
+    const d = telIn.value.replace(/\D/g, '');
+    if (d.length <= 10) telIn.value = [d.slice(0, 3), d.slice(3, 6), d.slice(6, 10)].filter(Boolean).join(' ');
+  });
+
+  for (const id of ['nombre', 'whatsapp'])
+    document.getElementById(id).addEventListener('input', () => document.getElementById(id).closest('.field').classList.remove('bad'));
+}
+</script>
+</body>
+</html>
