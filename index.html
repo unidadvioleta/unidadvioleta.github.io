@@ -11,7 +11,14 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="Vende por catálogo con alguien de aquí · Unidad Violeta">
 <meta property="og:description" content="Ganas hasta el 30% de lo que vendes. Sin cuota de inscripción: empiezas desde $699 en producto. Tienda en el Centro de Lagos de Moreno.">
-<!-- og:image: poner aquí la foto de la tienda cuando esté publicada, 1200x630 -->
+<meta property="og:image" content="https://unidadvioleta.github.io/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pizarrón que dice Tupperware Lagos, Unidad Violeta, Vende con nosotras">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icono-48.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<meta name="theme-color" content="#3d1a5b">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Unidad Violeta, promotores independientes Tupperware",
 "description":"Tienda de promotores independientes Tupperware en el Centro de Lagos de Moreno. Venta por catálogo y reclutamiento de vendedoras.",
@@ -57,16 +64,18 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .top{position:sticky;top:0;z-index:5;background:var(--mor);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,18px)}
 .logo{display:flex;align-items:center;gap:10px;font:900 20px Nunito,sans-serif;text-decoration:none;color:#fff}
 .logo small{display:block;font:600 12px "Nunito Sans",sans-serif;opacity:.85;line-height:1.2}
+.logo img{display:block;height:34px;width:auto}
+@media(max-width:380px){.logo small{display:none}}
 .top .btn{min-height:44px;padding:0 16px;font-size:16px}
 .nav{display:none;gap:22px;margin-left:auto;margin-right:8px}.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;opacity:.9;padding:10px 2px}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 @media(min-width:980px){.nav{display:flex}}
 </style>
 <header class="top">
   <a class="logo" href="#inicio" aria-label="Unidad Violeta, inicio">
-    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#c2185b"/><path d="M11 12l9 17 9-17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Unidad Violeta<small>promotores independientes Tupperware</small></span>
+    <img src="img/logo-blanco.png" alt="Unidad Violeta" width="90" height="34">
+    <small>promotores independientes<br>Tupperware</small>
   </a>
-  <nav class="nav" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#mitos">Dudas</a><a href="#tienda">Tienda</a><a href="#preguntas">Preguntas</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#productos">Productos</a><a href="#mitos">Dudas</a><a href="#tienda">Tienda</a><a href="#preguntas">Preguntas</a></nav>
   <a class="btn wa js-wa" href="https://wa.me/524741421203" data-msg="Hola, vengo de su página web y quiero información">WhatsApp</a>
 </header>
 <style>.promo{background:var(--mag);color:#fff;text-align:center;padding:9px 16px;font-weight:700;font-size:16px}</style>
@@ -123,6 +132,32 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
       <div class="step"><h3>Tomas el pedido</h3><p>Lo pides con nosotros. Lo que se pide en la semana llega a la tienda el jueves siguiente.</p></div>
       <div class="step"><h3>Entregas y cobras</h3><p>Recoges en la tienda, entregas en mano y cobras en efectivo o transferencia. Tú decides cuánto y cuándo.</p></div>
     </div>
+  </div>
+</section>
+
+<style>
+.vende{padding-top:0}
+.galeria{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0}
+@media(min-width:860px){.galeria{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.galeria figure{margin:0;background:var(--lila);border-radius:20px;overflow:hidden}
+.galeria img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.galeria figcaption{padding:12px 14px 16px}
+.galeria h3{font-size:18px;margin:0 0 4px}
+.galeria p{margin:0;font-size:15px;color:var(--soft)}
+.vende .ctas{margin-top:22px}
+</style>
+<section class="band vende" id="productos">
+  <div class="wrap">
+    <h2>Lo que vas a vender</h2>
+    <p class="sub">Cosas que la gente usa todos los días y vuelve a pedir: para el lunch, el refri, el café y la cocina.</p>
+    <div class="galeria">
+      <figure><img src="img/lunch.webp" alt="Recipiente verde para lunch con 3 divisiones, con arroz, frijoles y pollo, en el comedor de una fábrica" width="720" height="720" loading="lazy"><figcaption><h3>Para el lunch del trabajo</h3><p>Con divisiones y bien cerrado. Tus compañeras de turno pueden ser tus primeras clientas.</p></figcaption></figure>
+      <figure><img src="img/refri.webp" alt="Organizador de 3 niveles verde lima con jamón y quesos dentro del refri" width="720" height="720" loading="lazy"><figcaption><h3>Para el refri</h3><p>Jamón, queso y guisados en orden y bien tapados.</p></figcaption></figure>
+      <figure><img src="img/cafe.webp" alt="Vaso térmico verde menta con tapa amarilla junto a una olla de café de olla y pan dulce" width="720" height="720" loading="lazy"><figcaption><h3>Para el café de camino</h3><p>Vasos y termos para llevar tu bebida caliente o fría.</p></figcaption></figure>
+      <figure><img src="img/cocina.webp" alt="Centrifugador verde para lavar y escurrir lechuga, junto a jitomate, pepino y aguacate picados" width="720" height="720" loading="lazy"><figcaption><h3>Para la cocina de diario</h3><p>Escurridores, tazones y utensilios para preparar la comida más fácil.</p></figcaption></figure>
+    </div>
+    <p class="fine">Escenas ilustrativas: los productos son los del catálogo, tal cual. Cada catálogo trae ofertas nuevas.</p>
+    <div class="ctas"><a class="btn mg" href="#empieza">Quiero vender estos productos</a></div>
   </div>
 </section>
 
