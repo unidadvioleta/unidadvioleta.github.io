@@ -252,6 +252,19 @@ input[type=range]{width:100%;height:44px;accent-color:#f06ca3;cursor:pointer}
 .checks li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:18px}
 .checks li::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--mag) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;margin-top:2px}
 </style>
+<style>
+.guia{background:var(--lila);padding-block:clamp(26px,4vw,40px)}
+.guia .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.guia h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px}.guia p{margin:0;color:var(--soft);max-width:36em}
+.guia .etq{display:inline-block;background:var(--mag);color:#fff;font:900 13px Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin:0 0 10px}
+.guia .btn{background:var(--mor);color:#fff}
+</style>
+<section class="band guia" id="guia">
+  <div class="wrap">
+    <div><span class="etq">Guía gratis</span><h2>¿Todavía no te decides?</h2><p>Lee "Tu primera venta en 7 días": pasos sencillos y mensajes de WhatsApp listos para copiar. Sin compromiso.</p></div>
+    <a class="btn" href="guia.html" id="verGuia">Ver la guía</a>
+  </div>
+</section>
 <section class="band" id="acompanamos">
   <div class="wrap two">
     <div>
@@ -497,8 +510,8 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
   const AVISO = '';
   // Google Analytics 4 (vacío = apagado). Ej.: 'G-XXXXXXX'
   const GA_ID = '';
-  // Catálogo digital vigente (Publitas oficial). Cambiar en cada catálogo nuevo. Vacío = se esconde el botón.
-  const CATALOGO_URL = 'https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1';
+  // Catálogo digital: apunta a catalogo.html, que redirige al catálogo vigente. Cada catálogo nuevo se cambia SOLO en catalogo.html. Vacío = se esconde el botón.
+  const CATALOGO_URL = 'catalogo.html'; // la liga real se cambia solo en catalogo.html
   { const c = document.getElementById('verCatalogo');
     if (c) { if (CATALOGO_URL) { c.href = CATALOGO_URL; c.addEventListener('click', () => track('ver_catalogo')); } else c.hidden = true; } }
 
@@ -521,6 +534,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
   for (const a of document.querySelectorAll('.js-share'))
     a.href = 'https://wa.me/?text=' + encodeURIComponent('Mira, aquí explican cómo vender por catálogo con Unidad Violeta en Lagos de Moreno: ' + base + '?origen=amiga');
 
+  { const g = document.getElementById('verGuia'); if (g) { if (origen !== 'directo') g.href = 'guia.html?origen=' + origen; g.addEventListener('click', () => track('ver_guia')); } }
   // Medición de clics a WhatsApp (solo si GA está prendido)
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href*="wa.me"]'); if (!a) return;
