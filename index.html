@@ -316,6 +316,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
         <h2>Déjanos tus datos y te escribimos</h2>
         <p class="sub">Son tres datos. Al enviarlos se abre WhatsApp con tu mensaje ya escrito.</p>
         <form id="f" novalidate>
+          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="sitio">No llenar</label><input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="field" id="f-nombre"><label class="l" for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej. Lupita" maxlength="60"><div class="err">Escribe tu nombre.</div></div>
           <div class="field" id="f-muni"><span class="l" id="muniLbl">¿De dónde eres?</span>
             <div class="chips" role="radiogroup" aria-labelledby="muniLbl">
@@ -367,7 +368,12 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
       <div><b>Asesoría</b><p>Te ayudamos a escoger el regalo o el recipiente que necesitas.</p></div>
       <div><b>Ofertas de la tienda</b><p>Ofertas propias y piezas que ya no vienen en catálogo. Las publicamos cada semana en <a href="https://www.facebook.com/profile.php?id=61585860220923">Facebook</a>.</p></div>
     </div>
-    <p style="margin:22px 0 0"><a class="btn mg js-wa" href="https://wa.me/524741421203" data-msg="Hola, quiero ver el catálogo vigente">Pídenos el catálogo por WhatsApp</a></p>
+    <!-- CATÁLOGO DIGITAL: cambiar la liga cada catálogo nuevo (cada 4 semanas) en la constante CATALOGO_URL del script -->
+    <div class="ctas" style="margin:22px 0 0;display:flex;flex-wrap:wrap;gap:12px">
+      <a class="btn mg" id="verCatalogo" href="https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1" target="_blank" rel="noopener">Hojea el catálogo digital</a>
+      <a class="btn js-wa" style="background:var(--card);color:var(--ink);border:2px solid var(--line)" href="https://wa.me/524741421203" data-msg="Hola, vi el catálogo y quiero hacer un pedido">Haz tu pedido por WhatsApp</a>
+    </div>
+    <p class="fine" style="margin-top:10px">Es el catálogo oficial vigente. Precios y existencias, confírmalos con nosotras por WhatsApp.</p>
   </div>
 </section>
 
@@ -436,7 +442,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
 .foot details p,.foot details li{opacity:.88;max-width:60em}.foot details p{margin:0 0 10px}
 .foot details ul{margin:0 0 10px;padding-left:20px}
 .legal{opacity:.75;font-size:14px;margin:0}
-.flinks{margin:0;font-weight:700}.flinks a{color:#fff;display:inline-block;padding:8px 0}
+.flinks{margin:0;font-weight:700}.flinks a{color:#fff;display:inline-block;padding:12px 4px;min-height:44px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:10px;padding:10px 14px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(0,0,0,.35);transition:transform .25s}
 .bar.hide{transform:translateY(110%)}
 .bar .mg{flex:1;min-height:50px}.bar .wa{flex:0 0 54px;width:54px;min-height:50px;padding:0}
@@ -483,6 +489,10 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
   const AVISO = '';
   // Google Analytics 4 (vacío = apagado). Ej.: 'G-XXXXXXX'
   const GA_ID = '';
+  // Catálogo digital vigente (Publitas oficial). Cambiar en cada catálogo nuevo. Vacío = se esconde el botón.
+  const CATALOGO_URL = 'https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1';
+  { const c = document.getElementById('verCatalogo');
+    if (c) { if (CATALOGO_URL) { c.href = CATALOGO_URL; c.addEventListener('click', () => track('ver_catalogo')); } else c.hidden = true; } }
 
   const track = (n, p) => { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} };
   if (GA_ID) {
@@ -544,7 +554,8 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
     if (!nombre || !municipio || tel.length !== 10) { f.querySelector('.bad input')?.focus(); return; }
 
     const datos = { fecha: new Date().toLocaleString('es-MX'), nombre, municipio, whatsapp: tel, interes, origen };
-    if (SHEET_URL) { try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(datos) }); } catch (err) {} }
+    const robot = document.getElementById('sitio').value !== '';   // campo trampa: una persona nunca lo ve ni lo llena
+    if (SHEET_URL && !robot) { try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(datos) }); } catch (err) {} }
 
     const msg = interes === 'Vender'
       ? `Hola, soy ${nombre} de ${municipio}. Vengo de su página web y quiero saber cómo empezar a vender.`
