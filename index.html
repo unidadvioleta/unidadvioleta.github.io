@@ -32,9 +32,17 @@
 "areaServed":["Lagos de Moreno","San Juan de los Lagos","Ojuelos de Jalisco"],
 "sameAs":["https://www.facebook.com/profile.php?id=61585860220923"]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-sans-latin-700-normal.woff2) format('woff2')}
+</style>
 <style>
 /* VOICE: cálida y clara, como una vecina que te explica en el mostrador; nada de promesas.
    IDEA: la tarjeta de presentación de la tienda del Centro, con el catálogo abierto.
@@ -52,7 +60,7 @@ h2{font-size:clamp(28px,5vw,40px);font-weight:900}h3{font-size:21px;font-weight:
 .band{padding:clamp(36px,6vw,72px) max(5vw,18px)}.wrap{max-width:1120px;margin:0 auto}
 a{color:inherit}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font:800 18px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f7a8c9;outline-offset:3px}
-.wa{background:#1d8f4e;color:#fff}.mg{background:var(--mag);color:#fff}
+.wa{background:#157a3c;color:#fff}.mg{background:var(--mag);color:#fff}
 .sub{color:var(--soft);max-width:38em;margin:0 0 22px}.fine{font-size:14px;opacity:.8;margin:14px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -71,7 +79,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(min-width:980px){.nav{display:flex}}
 </style>
 <header class="top">
-  <a class="logo" href="#inicio" aria-label="Unidad Violeta, inicio">
+  <a class="logo" href="#inicio">
     <img src="img/logo-blanco.png" alt="Unidad Violeta" width="90" height="34">
     <small>promotores independientes<br>Tupperware</small>
   </a>
@@ -111,7 +119,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     </div>
     <figure class="foto" data-slot="anaqueles">
       <div class="awning" aria-hidden="true"></div>
-      <img src="img/tienda-anaqueles.webp" alt="Interior de la tienda Unidad Violeta en Lagos de Moreno, con anaqueles llenos de tazones, recipientes y botellas de colores" width="1152" height="863">
+      <img src="img/tienda-anaqueles-800.webp" srcset="img/tienda-anaqueles-480.webp 480w, img/tienda-anaqueles-800.webp 800w, img/tienda-anaqueles.webp 1152w" sizes="(max-width:860px) 92vw, 520px" fetchpriority="high" alt="Interior de la tienda Unidad Violeta en Lagos de Moreno, con anaqueles llenos de tazones, recipientes y botellas de colores" width="1152" height="863">
       <figcaption class="tag">Tienda en el Centro de Lagos</figcaption>
     </figure>
   </div>
@@ -151,10 +159,10 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     <h2>Lo que vas a vender</h2>
     <p class="sub">Cosas que la gente usa todos los días y vuelve a pedir: para el lunch, el refri, el café y la cocina.</p>
     <div class="galeria">
-      <figure><img src="img/lunch.webp" alt="Recipiente verde para lunch con 3 divisiones, con arroz, frijoles y pollo, en el comedor de una fábrica" width="720" height="720" loading="lazy"><figcaption><h3>Para el lunch del trabajo</h3><p>Con divisiones y bien cerrado. Tus compañeras de turno pueden ser tus primeras clientas.</p></figcaption></figure>
-      <figure><img src="img/refri.webp" alt="Organizador de 3 niveles verde lima con jamón y quesos dentro del refri" width="720" height="720" loading="lazy"><figcaption><h3>Para el refri</h3><p>Jamón, queso y guisados en orden y bien tapados.</p></figcaption></figure>
-      <figure><img src="img/cafe.webp" alt="Vaso térmico verde menta con tapa amarilla junto a una olla de café de olla y pan dulce" width="720" height="720" loading="lazy"><figcaption><h3>Para el café de camino</h3><p>Vasos y termos para llevar tu bebida caliente o fría.</p></figcaption></figure>
-      <figure><img src="img/cocina.webp" alt="Centrifugador verde para lavar y escurrir lechuga, junto a jitomate, pepino y aguacate picados" width="720" height="720" loading="lazy"><figcaption><h3>Para la cocina de diario</h3><p>Escurridores, tazones y utensilios para preparar la comida más fácil.</p></figcaption></figure>
+      <figure><img src="img/lunch.webp" srcset="img/lunch-360.webp 360w, img/lunch.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Recipiente verde para lunch con 3 divisiones, con arroz, frijoles y pollo, en el comedor de una fábrica" width="720" height="720" loading="lazy"><figcaption><h3>Para el lunch del trabajo</h3><p>Con divisiones y bien cerrado. Tus compañeras de turno pueden ser tus primeras clientas.</p></figcaption></figure>
+      <figure><img src="img/refri.webp" srcset="img/refri-360.webp 360w, img/refri.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Organizador de 3 niveles verde lima con jamón y quesos dentro del refri" width="720" height="720" loading="lazy"><figcaption><h3>Para el refri</h3><p>Jamón, queso y guisados en orden y bien tapados.</p></figcaption></figure>
+      <figure><img src="img/cafe.webp" srcset="img/cafe-360.webp 360w, img/cafe.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Vaso térmico verde menta con tapa amarilla junto a una olla de café de olla y pan dulce" width="720" height="720" loading="lazy"><figcaption><h3>Para el café de camino</h3><p>Vasos y termos para llevar tu bebida caliente o fría.</p></figcaption></figure>
+      <figure><img src="img/cocina.webp" srcset="img/cocina-360.webp 360w, img/cocina.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Centrifugador verde para lavar y escurrir lechuga, junto a jitomate, pepino y aguacate picados" width="720" height="720" loading="lazy"><figcaption><h3>Para la cocina de diario</h3><p>Escurridores, tazones y utensilios para preparar la comida más fácil.</p></figcaption></figure>
     </div>
     <p class="fine">Escenas ilustrativas: los productos son los del catálogo, tal cual. Cada catálogo trae ofertas nuevas.</p>
     <div class="ctas"><a class="btn mg" href="#empieza">Quiero vender estos productos</a></div>
@@ -259,7 +267,7 @@ input[type=range]{width:100%;height:44px;accent-color:#f06ca3;cursor:pointer}
       </ul>
     </div>
     <figure class="foto" style="background-color:var(--mor)" data-slot="mostrador">
-      <img src="img/tienda-navidad.webp" alt="Tienda Unidad Violeta con pared de botellas de colores, árbol de Navidad y anaqueles de recipientes" width="1152" height="863" loading="lazy">
+      <img src="img/tienda-navidad-800.webp" srcset="img/tienda-navidad-480.webp 480w, img/tienda-navidad-800.webp 800w, img/tienda-navidad.webp 1152w" sizes="(max-width:860px) 92vw, 520px" alt="Tienda Unidad Violeta con pared de botellas de colores, árbol de Navidad y anaqueles de recipientes" width="1152" height="863" loading="lazy">
     </figure>
   </div>
 </section>
@@ -390,7 +398,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
 <section class="band store" id="tienda">
   <div class="wrap">
     <figure class="foto" style="background-color:var(--mor)" data-slot="fachada">
-      <img src="img/fachada.webp" alt="Fachada roja de la tienda en Calle Miguel Leandro Guerra 87, con la puerta abierta y el número 87 a un lado" width="864" height="648" loading="lazy">
+      <img src="img/fachada.webp" srcset="img/fachada-480.webp 480w, img/fachada.webp 864w" sizes="(max-width:860px) 92vw, 480px" alt="Fachada roja de la tienda en Calle Miguel Leandro Guerra 87, con la puerta abierta y el número 87 a un lado" width="864" height="648" loading="lazy">
     </figure>
     <div>
       <h2>Visítanos en la tienda</h2>
