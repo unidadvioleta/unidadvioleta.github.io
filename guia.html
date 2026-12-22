@@ -354,11 +354,14 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
   const orig = {};
   for (const pre of document.querySelectorAll('.msg pre')) orig[pre.id] = pre.textContent;
   const inp = document.getElementById('nombreClienta');
+  // Texto que se manda: con el nombre de la clienta, o sin "[nombre]" si no lo escribió ("¡Hola!" en vez de "¡Hola, [nombre]!")
+  const nombre = () => (inp.value || '').trim().replace(/[<>]/g, '');
+  const final = id => { const n = nombre(); return n ? orig[id].split('[nombre]').join(n) : orig[id].replace(/, \[nombre\]/g, '').split('[nombre]').join(''); };
   const pinta = () => {
-    const n = (inp.value || '').trim().replace(/[<>]/g, '');
-    for (const id in orig) document.getElementById(id).textContent = n ? orig[id].split('[nombre]').join(n) : orig[id];
+    const n = nombre();
+    for (const id in orig) document.getElementById(id).textContent = n ? final(id) : orig[id];
     for (const a of document.querySelectorAll('.enviar'))
-      a.href = 'https://wa.me/?text=' + encodeURIComponent(document.getElementById(a.dataset.send).textContent);
+      a.href = 'https://wa.me/?text=' + encodeURIComponent(final(a.dataset.send));
   };
   inp.addEventListener('input', pinta); pinta();
   for (const a of document.querySelectorAll('.enviar')) a.addEventListener('click', () => track('enviar_mensaje', { cual: a.dataset.send }));
@@ -385,7 +388,7 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
 
   for (const b of document.querySelectorAll('.copiar')) {
     b.addEventListener('click', async () => {
-      const t = document.getElementById(b.dataset.copy).textContent;
+      const t = final(b.dataset.copy);
       let ok = false;
       try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
         try { const x = document.createElement('textarea'); x.value = t; x.setAttribute('readonly', ''); x.style.position = 'fixed'; x.style.opacity = '0';
