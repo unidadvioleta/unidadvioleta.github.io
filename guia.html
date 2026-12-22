@@ -81,7 +81,25 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .bar .mg{flex:1;min-height:50px}
 @media(min-width:860px){.bar{display:none}}
 @media(max-width:859px){body{padding-bottom:74px}}
-@media print{.top,.bar,.copiar,.final .ctas{display:none}.hero{background:none;color:#000}body{padding:0}}
+.msg .acc{display:flex;flex-wrap:wrap;gap:10px}
+.enviar{min-height:48px;padding:0 20px;font-size:16px}
+.quien{background:var(--card);border:2px dashed var(--mag);border-radius:16px;padding:14px 16px;margin:16px 0 0}
+.quien label{display:block;font-weight:800;margin:0 0 6px}
+.quien input{width:100%;min-height:50px;font:17px "Nunito Sans",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.quien small{display:block;color:var(--soft);font-size:15px;margin:6px 0 0}
+.hecho{display:flex;align-items:center;gap:12px;margin:20px 0 0;min-height:52px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;font-weight:800;cursor:pointer;background:var(--card)}
+.hecho input{width:26px;height:26px;accent-color:var(--mag);flex:0 0 auto}
+.hecho:has(input:checked){border-color:#157a3c;background:light-dark(#eaf7ef,#12301f)}
+.avance{margin:0 0 14px}.avance p{margin:0 0 6px;font-weight:800}
+.avance .barra{height:12px;border-radius:999px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.avance .barra i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
+.indice a.ok b{background:#157a3c}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+.prods img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+@media(max-width:520px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.firma{display:flex;gap:12px;align-items:center;margin:20px 0 0;font-weight:700}
+.firma b{flex:0 0 48px;height:48px;border-radius:50%;background:#fff;color:var(--mag);display:grid;place-items:center;font:900 26px Nunito,sans-serif}
+@media print{.top,.bar,.copiar,.enviar,.quien,.hecho,.avance,.final .ctas{display:none}.hero{background:none;color:#000}body{padding:0}}
 </style>
 </head>
 <body>
@@ -101,11 +119,13 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     <p>Pasos sencillos, sin experiencia y a tu ritmo. Si un día no puedes, sigues mañana: no hay prisa.</p>
     <p>Trae los mensajes de WhatsApp listos para copiar y pegar.</p>
     <ul class="chips"><li>Sin experiencia</li><li>Desde tu celular</li><li>Mensajes listos</li></ul>
+    <p class="firma"><b aria-hidden="true">V</b><span>Hola, soy Violeta. Estos son los pasos que le enseñamos a cada vendedora nueva del equipo. Cualquier duda, me escribes 💜</span></p>
   </div>
 </section>
 
 <section class="band indice" aria-label="Los 7 pasos">
   <div class="wrap">
+    <div class="avance" id="avance"><p id="avTxt">Tu avance: 0 de 7 días</p><div class="barra"><i id="avBar"></i></div></div>
     <ol>
       <li><a href="#p1"><b>1</b>Haz tu lista de 20 personas</a></li>
       <li><a href="#p2"><b>2</b>Escoge 5 productos que tú usarías</a></li>
@@ -114,6 +134,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
       <li><a href="#p5"><b>5</b>Sube 3 estados de WhatsApp</a></li>
       <li><a href="#p6"><b>6</b>Vuelve a escribir y anota los pedidos</a></li>
       <li><a href="#p7"><b>7</b>Haz tu pedido, entrega y cobra</a></li>
+      <li><a href="#objeciones"><b>?</b>Qué contestar cuando te dicen "está caro"</a></li>
     </ol>
   </div>
 </section>
@@ -130,6 +151,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
       <li>La iglesia, el gimnasio, tu grupo de amigas.</li>
     </ul>
     <div class="tip"><strong>Ojo:</strong> no taches a nadie antes de preguntarle. La que crees que no va a comprar a veces es la primera.</div>
+    <label class="hecho"><input type="checkbox" data-dia="1"> Ya hice el día 1</label>
   </div>
 </section>
 
@@ -138,6 +160,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     <span class="num">Día 2</span>
     <h2>Escoge 5 productos que tú usarías</h2>
     <p>No necesitas saberte todo el catálogo. Escoge 5 cosas que tú comprarías y aprende para qué sirve cada una. Para empezar, funcionan las que la gente usa diario:</p>
+    <div class="prods"><img src="img/lunch-360.webp" alt="Recipiente para lunch con 3 divisiones" width="360" height="360" loading="lazy"><img src="img/refri-360.webp" alt="Organizador para el refri" width="360" height="360" loading="lazy"><img src="img/cafe-360.webp" alt="Vaso térmico para el café" width="360" height="360" loading="lazy"><img src="img/cocina-360.webp" alt="Centrifugador de verduras" width="360" height="360" loading="lazy"></div>
     <ul>
       <li>Una botella para el agua.</li>
       <li>Un recipiente para el lunch.</li>
@@ -146,6 +169,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
       <li>Algo de la temporada (regreso a clases, Día de las Madres, Navidad).</li>
     </ul>
     <div class="tip"><strong>Tip:</strong> vende con historias, no con precios. "Esta botella es la que traigo al trabajo y no se me derrama en la bolsa" convence más que la ficha del catálogo.</div>
+    <label class="hecho"><input type="checkbox" data-dia="2"> Ya hice el día 2</label>
   </div>
 </section>
 
@@ -160,6 +184,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
     </ul>
     <p id="catWrap"><a class="btn ghost" id="catBtn" href="#" target="_blank" rel="noopener">Ver el catálogo digital vigente</a></p>
     <div class="tip"><strong>Tip:</strong> el catálogo cambia cada 4 semanas. Cuando salga uno nuevo, es el mejor pretexto para volver a escribirle a toda tu lista.</div>
+    <label class="hecho"><input type="checkbox" data-dia="3"> Ya hice el día 3</label>
   </div>
 </section>
 
@@ -167,15 +192,17 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
   <div class="wrap">
     <span class="num">Día 4</span>
     <h2>Manda tu primer mensaje</h2>
-    <p>Mándalo a 10 personas de tu lista, una por una (no en grupo). Cambia lo que está entre corchetes.</p>
+    <p>Mándalo a 10 personas de tu lista, una por una (no en grupo).</p>
+    <div class="quien"><label for="nombreClienta">¿A quién le escribes?</label><input id="nombreClienta" type="text" autocomplete="off" placeholder="Ej. Lupita" maxlength="40"><small>Pon su nombre y todos los mensajes de esta guía ya salen con él. Lo demás entre corchetes lo cambias tú.</small></div>
     <div class="msg">
       <h3>Primer mensaje</h3>
       <pre id="m1">¡Hola, [nombre]! 😊 Te cuento que ya vendo Tupperware. Te paso el catálogo para que lo veas con calma: {catalogo}
 
 Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en la cocina?</pre>
-      <button class="btn copiar" type="button" data-copy="m1">Copiar mensaje</button>
+      <div class="acc"><a class="btn wa enviar" data-send="m1" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn copiar" type="button" data-copy="m1">Copiar mensaje</button></div>
     </div>
     <div class="tip"><strong>Tip:</strong> termina siempre con una pregunta. Una pregunta pide respuesta; un "ahí te lo dejo" se queda en visto.</div>
+    <label class="hecho"><input type="checkbox" data-dia="4"> Ya hice el día 4</label>
   </div>
 </section>
 
@@ -192,8 +219,9 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
     <div class="msg">
       <h3>Texto para tu estado</h3>
       <pre id="m2">Ya tengo catálogo de Tupperware 📖💜 ¿Qué recipiente te hace falta? Pregúntame y te lo pido.</pre>
-      <button class="btn copiar" type="button" data-copy="m2">Copiar texto</button>
+      <div class="acc"><button class="btn copiar" type="button" data-copy="m2">Copiar texto</button></div>
     </div>
+    <label class="hecho"><input type="checkbox" data-dia="5"> Ya hice el día 5</label>
   </div>
 </section>
 
@@ -205,15 +233,16 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
     <div class="msg">
       <h3>Segundo mensaje</h3>
       <pre id="m3">¡Hola, [nombre]! ¿Alcanzaste a ver el catálogo? Esta semana hago mi pedido; si quieres algo, te lo aparto 😉</pre>
-      <button class="btn copiar" type="button" data-copy="m3">Copiar mensaje</button>
+      <div class="acc"><a class="btn wa enviar" data-send="m3" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn copiar" type="button" data-copy="m3">Copiar mensaje</button></div>
     </div>
     <p style="margin-top:22px">Cuando alguien te pida algo, anota todo: nombre, producto, color, cantidad, precio y cómo te va a pagar. Y confírmaselo por escrito:</p>
     <div class="msg">
       <h3>Confirmación de pedido</h3>
       <pre id="m4">¡Gracias, [nombre]! 💜 Te confirmo tu pedido: [producto, color y cantidad]. Total: $[total]. Te lo entrego el [día]. ¿Me pagas al entregar o por transferencia?</pre>
-      <button class="btn copiar" type="button" data-copy="m4">Copiar mensaje</button>
+      <div class="acc"><a class="btn wa enviar" data-send="m4" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn copiar" type="button" data-copy="m4">Copiar mensaje</button></div>
     </div>
     <div class="tip"><strong>¿Anticipo o pago al entregar?</strong> Cada vendedora lo maneja a su modo. Pregúntanos cómo lo hacen las de nuestro equipo y te pasamos sus trucos.</div>
+    <label class="hecho"><input type="checkbox" data-dia="6"> Ya hice el día 6</label>
   </div>
 </section>
 
@@ -229,12 +258,35 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
     <div class="msg">
       <h3>Mensaje después de entregar</h3>
       <pre id="m5">¡Gracias por tu compra, [nombre]! 💜 Si conoces a alguien a quien le pueda servir, pásale mi número. Y cuando salga el catálogo nuevo te aviso.</pre>
-      <button class="btn copiar" type="button" data-copy="m5">Copiar mensaje</button>
+      <div class="acc"><a class="btn wa enviar" data-send="m5" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn copiar" type="button" data-copy="m5">Copiar mensaje</button></div>
     </div>
     <div class="cuenta">
       Si vendes <strong>$1,000</strong> a precio de catálogo, te quedan hasta
       <span class="big">$300</span>
       <p class="fine">Ganas hasta el 30% de lo que vendes. Algunas líneas, como cuchillos, sartenes y termos metálicos, dejan menos. Lo que ganes depende de lo que vendas.</p>
+    </div>
+    <label class="hecho"><input type="checkbox" data-dia="7"> Ya hice el día 7</label>
+  </div>
+</section>
+
+<section class="band paso" id="objeciones">
+  <div class="wrap">
+    <h2>Qué contestar cuando te dicen…</h2>
+    <p>Son las tres respuestas que más vas a escuchar. Ninguna es un "no": casi siempre es un "todavía no".</p>
+    <div class="msg">
+      <h3>"Está caro"</h3>
+      <pre id="m6">Te entiendo 😊 Es de los que te duran mucho tiempo, por eso cuesta un poquito más que uno de plástico normal. Si quieres te busco una opción más económica que te sirva igual. ¿Para qué lo necesitas?</pre>
+      <div class="acc"><a class="btn wa enviar" data-send="m6" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn copiar" type="button" data-copy="m6">Copiar</button></div>
+    </div>
+    <div class="msg">
+      <h3>"Luego te digo"</h3>
+      <pre id="m7">¡Claro, sin prisa! 😊 Nada más te aviso que hago mi pedido el [día]. Si quieres algo para esa fecha, me dices antes y te lo aparto.</pre>
+      <div class="acc"><a class="btn wa enviar" data-send="m7" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn copiar" type="button" data-copy="m7">Copiar</button></div>
+    </div>
+    <div class="msg">
+      <h3>"Ya tengo muchos tuppers"</h3>
+      <pre id="m8">¡Jaja, como todas! 😄 ¿Y ya tienes botella para el agua o algo para el lunch? Es lo que más me piden. Si quieres te mando foto.</pre>
+      <div class="acc"><a class="btn wa enviar" data-send="m8" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn copiar" type="button" data-copy="m8">Copiar</button></div>
     </div>
   </div>
 </section>
@@ -298,6 +350,39 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
   const m1 = document.getElementById('m1');
   m1.textContent = m1.textContent.replace('{catalogo}', CATALOGO_URL ? new URL('catalogo', location.href).href : '[liga del catálogo]');
 
+  // Textos originales de cada mensaje, para poder poner el nombre de la clienta
+  const orig = {};
+  for (const pre of document.querySelectorAll('.msg pre')) orig[pre.id] = pre.textContent;
+  const inp = document.getElementById('nombreClienta');
+  const pinta = () => {
+    const n = (inp.value || '').trim().replace(/[<>]/g, '');
+    for (const id in orig) document.getElementById(id).textContent = n ? orig[id].split('[nombre]').join(n) : orig[id];
+    for (const a of document.querySelectorAll('.enviar'))
+      a.href = 'https://wa.me/?text=' + encodeURIComponent(document.getElementById(a.dataset.send).textContent);
+  };
+  inp.addEventListener('input', pinta); pinta();
+  for (const a of document.querySelectorAll('.enviar')) a.addEventListener('click', () => track('enviar_mensaje', { cual: a.dataset.send }));
+
+  // Avance por día (se guarda solo en el celular de quien lee)
+  const KEY = 'uv_guia_avance';
+  let hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const cajas = [...document.querySelectorAll('.hecho input')];
+  const marca = () => {
+    let c = 0;
+    for (const x of cajas) { const d = x.dataset.dia; x.checked = !!hechos[d]; if (hechos[d]) c++;
+      const li = document.querySelector('.indice a[href="#p' + d + '"]'); if (li) li.classList.toggle('ok', !!hechos[d]); }
+    document.getElementById('avTxt').textContent = c === 7 ? '¡Terminaste los 7 días! Escríbenos y seguimos 💜' : 'Tu avance: ' + c + ' de 7 días';
+    document.getElementById('avBar').style.width = (c / 7 * 100) + '%';
+  };
+  for (const x of cajas) x.addEventListener('change', () => {
+    hechos[x.dataset.dia] = x.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(hechos)); } catch (e) {}
+    if (x.checked) track('dia_hecho', { dia: x.dataset.dia });
+    marca();
+  });
+  marca();
+
   for (const b of document.querySelectorAll('.copiar')) {
     b.addEventListener('click', async () => {
       const t = document.getElementById(b.dataset.copy).textContent;
@@ -315,7 +400,7 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
   }
 
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href*="wa.me"]'); if (!a) return;
+    const a = e.target.closest('a[href*="wa.me"]'); if (!a || a.classList.contains('enviar')) return;
     track(a.classList.contains('js-share') ? 'compartir_guia' : 'clic_whatsapp', { lugar: 'guia' });
   });
 }
