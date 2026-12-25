@@ -335,6 +335,18 @@ Si algo te gusta, yo te lo pido y te lo entrego en mano. ¿Qué te hace falta en
   let origen = 'directo';
   try { const o = new URLSearchParams(location.search).get('origen'); if (o) origen = o.slice(0, 20).replace(/[^\w-]/g, ''); } catch (e) {}
   const clave = 'GUIA' + (origen === 'directo' ? '' : '-' + origen.toUpperCase());
+  // Google Analytics 4: mismo ID que index.html (vacío = apagado)
+  const GA_ID = 'G-T8FTR0L989';
+  if (GA_ID) {
+    try {
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      // origen (fb, google, qr…) entra a Analytics como fuente de la visita. Sin publicidad personalizada.
+      const cfg = { allow_google_signals: false, allow_ad_personalization_signals: false };
+      if (origen !== 'directo') { cfg.campaign_source = origen; cfg.campaign_medium = 'enlace'; }
+      gtag('js', new Date()); gtag('config', GA_ID, cfg);
+    } catch (e) {}
+  }
   const track = (n, p) => { try { if (window.gtag) gtag('event', n, p || {}); } catch (e) {} };
 
   for (const a of document.querySelectorAll('.js-wa'))

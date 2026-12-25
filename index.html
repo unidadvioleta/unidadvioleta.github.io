@@ -480,10 +480,10 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
       <p><strong>Qué datos pedimos.</strong> Nombre, municipio, número de WhatsApp y si te interesa vender, comprar o solo información. No pedimos datos sensibles.</p>
       <p><strong>Para qué los usamos.</strong></p>
       <ul><li>Contactarte por WhatsApp para darte la información que pediste sobre vender o comprar por catálogo (finalidad principal).</li><li>Saber por qué medio nos conociste, para mejorar nuestra publicidad (finalidad secundaria). Si no quieres que la usemos, avísanos al WhatsApp o al correo.</li></ul>
-      <p class="ga-only" id="gaNote"><strong>Contador de visitas.</strong> Esta página usa Google Analytics para contar visitas y saber qué botones se usan, sin pedirte datos personales.</p>
-      <p><strong>Con quién los compartimos.</strong> Con nadie. Se guardan en una hoja privada a la que solo tiene acceso Unidad Violeta.</p>
+      <p class="ga-only" id="gaNote"><strong>Contador de visitas.</strong> Esta página usa Google Analytics, un servicio de Google que guarda cookies en tu navegador, para contar visitas y saber qué botones se usan. Google recibe datos técnicos, como el tipo de celular y la ciudad aproximada. No le mandamos tu nombre ni tu número.</p>
+      <p><strong>Con quién los compartimos.</strong> Lo que escribes en el formulario, con nadie. Se guarda en una hoja privada a la que solo tiene acceso Unidad Violeta.</p>
       <p><strong>Tus derechos.</strong> Puedes pedir en cualquier momento ver tus datos, corregirlos, que los borremos u oponerte a que los usemos, y retirar tu consentimiento. Escribe a unidadvioleta.lagos@gmail.com o al WhatsApp 474 142 1203 con tu nombre y lo que necesitas; te contestamos por el mismo medio.</p>
-      <p><strong>Cambios.</strong> Si cambia este aviso, lo publicaremos en esta página. Última actualización: 21 de diciembre de 2026.</p>
+      <p><strong>Cambios.</strong> Si cambia este aviso, lo publicaremos en esta página. Última actualización: 25 de diciembre de 2026.</p>
     </details>
     <p class="legal">Tupperware es una marca registrada de su titular. Unidad Violeta es un equipo de promotores independientes y no es una tienda oficial de la marca.</p>
   </div>
@@ -509,7 +509,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
   // Aviso de temporada arriba de la página (vacío = no se muestra). Ej.: 'Enero: empieza el año con tu propio ingreso'
   const AVISO = '';
   // Google Analytics 4 (vacío = apagado). Ej.: 'G-XXXXXXX'
-  const GA_ID = '';
+  const GA_ID = 'G-T8FTR0L989';
   // Catálogo digital: apunta a catalogo.html, que redirige al catálogo vigente. Cada catálogo nuevo se cambia SOLO en catalogo.html. Vacío = se esconde el botón.
   const CATALOGO_URL = 'catalogo.html'; // la liga real se cambia solo en catalogo.html
   { const c = document.getElementById('verCatalogo');
@@ -520,7 +520,10 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
     try {
       const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
       window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
-      gtag('js', new Date()); gtag('config', GA_ID);
+      // origen (fb, google, qr…) entra a Analytics como fuente de la visita. Sin publicidad personalizada.
+      const cfg = { allow_google_signals: false, allow_ad_personalization_signals: false };
+      if (origen !== 'directo') { cfg.campaign_source = origen; cfg.campaign_medium = 'enlace'; }
+      gtag('js', new Date()); gtag('config', GA_ID, cfg);
       document.getElementById('gaNote').style.display = 'block';
     } catch (e) {}
   }
@@ -584,7 +587,8 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
       : interes === 'Comprar'
         ? `Hola, soy ${nombre} de ${municipio}. Vengo de su página web y quiero comprar.`
         : `Hola, soy ${nombre} de ${municipio}. Vengo de su página web y quiero información.`;
-    track('formulario_enviado', { municipio, interes, origen });
+    // A Analytics nunca va el nombre, el teléfono ni lo que se escribe a mano en "Otro"
+    if (!robot) track('formulario_enviado', { municipio: sel.value, interes, origen });
     document.getElementById('dn').textContent = nombre;
     document.getElementById('dwa').href = waLink(msg);
     document.getElementById('formbox').style.display = 'none';
