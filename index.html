@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Quiero vender Tupperware: gana hasta el 30% | Unidad Violeta</title>
-<meta name="claude:search" content="Página web de una sola hoja, pensada para celular, de un equipo de promotores independientes de productos para cocina en Lagos de Moreno. Explica cómo empezar a vender por catálogo, calcula la ganancia con un control deslizante, muestra la tienda con su horario y trae un formulario corto que abre WhatsApp. Colores violeta y magenta, letra grande y botones grandes.">
 <meta name="description" content="Vende Tupperware por catálogo y gana hasta el 30% de lo que vendas. Inscribirte no cuesta: empiezas con un pedido desde $699 y te enseñamos desde cero. Unidad Violeta, promotores independientes Tupperware, con tienda en Lagos de Moreno.">
+<link rel="canonical" href="https://unidadvioleta.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="¿Y si vendes Tupperware? · Unidad Violeta">
 <meta property="og:description" content="Gana hasta el 30% de lo que vendas. Inscribirte no cuesta: empiezas con un pedido desde $699 y te enseñamos.">
-<meta property="og:image" content="https://unidadvioleta.github.io/img/compartir.jpg">
+<meta property="og:image" content="https://unidadvioleta.github.io/img/compartir-ene.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pizarrón que dice Tupperware Lagos, Unidad Violeta, Vende con nosotras">
+<meta property="og:image:alt" content="¿Y si vendes Tupperware? Ganas hasta el 30% y te enseñamos. Foto de la tienda Unidad Violeta">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="48x48" href="img/icono-48.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
@@ -29,7 +29,6 @@
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"17:00","closes":"19:00"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"11:00","closes":"13:30"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:00","closes":"14:00"}],
-"areaServed":["Lagos de Moreno","San Juan de los Lagos","Ojuelos de Jalisco"],
 "sameAs":["https://www.facebook.com/profile.php?id=61585860220923"]}
 </script>
 <link rel="preload" href="fonts/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,9 +48,11 @@
    PICTURE: foto real grande de la tienda (la sube Juan Carlos), enmarcada como un aparador con toldo.
    COLOUR and TYPE: morado #3d1a5b dominante, magenta #c2185b de acento, lila claro de apoyo; Nunito redonda y legible.
    LAYOUT: una sola columna en celular; bandas a todo lo ancho; WhatsApp siempre a la mano. */
-:root{color-scheme:light dark;
+:root{--bg:#fff;--ink:#22122f;--soft:#57475f;--mor:#3d1a5b;--mag:#c2185b;--lila:#f4ecfa;--line:#e3d4ee;--card:#fff}
+/* Arriba: colores fijos para celulares viejos. Abajo: claro/oscuro para los que sí lo entienden. */
+@supports(color:light-dark(#fff,#000)){:root{color-scheme:light dark;
 --bg:light-dark(#fff,#160b22);--ink:light-dark(#22122f,#f3ecf8);--soft:light-dark(#57475f,#cdbfd8);
---mor:#3d1a5b;--mag:#c2185b;--lila:light-dark(#f4ecfa,#24133a);--line:light-dark(#e3d4ee,#3a2652);--card:light-dark(#fff,#1d0f2e)}
+--mor:#3d1a5b;--mag:#c2185b;--lila:light-dark(#f4ecfa,#24133a);--line:light-dark(#e3d4ee,#3a2652);--card:light-dark(#fff,#1d0f2e)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -208,7 +209,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
 .err{color:#c8003f;font-size:15px;font-weight:700;margin-top:6px;display:none}
 .field.bad .err{display:block}.field.bad input[type=text],.field.bad input[type=tel]{border-color:#c8003f}
 .avisoS{font-size:14px;color:var(--soft);background:var(--lila);border-radius:12px;padding:12px 14px;margin:0 0 16px;line-height:1.5}
-.sendbtn{width:100%}
+.sendbtn{width:100%}.sendbtn:disabled{opacity:.75;cursor:progress}
 .done{display:none;text-align:center}.done.show{display:block}
 .done h3{font-size:26px}
 </style>
@@ -263,12 +264,12 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
     <h2>Lo que vas a vender</h2>
     <p class="sub">Cosas que se usan todos los días en cualquier casa.</p>
     <div class="galeria">
-      <figure><img src="img/lunch.webp" srcset="img/lunch-360.webp 360w, img/lunch.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Recipiente verde para lunch con 3 divisiones, con arroz, frijoles y pollo, en el comedor de una fábrica" width="720" height="720" loading="lazy"><figcaption><h3>Para el lunch del trabajo</h3></figcaption></figure>
-      <figure><img src="img/refri.webp" srcset="img/refri-360.webp 360w, img/refri.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Organizador de 3 niveles verde lima con jamón y quesos dentro del refri" width="720" height="720" loading="lazy"><figcaption><h3>Para el refri</h3></figcaption></figure>
-      <figure><img src="img/cafe.webp" srcset="img/cafe-360.webp 360w, img/cafe.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Vaso térmico verde menta con tapa amarilla junto a una olla de café de olla y pan dulce" width="720" height="720" loading="lazy"><figcaption><h3>Para el café de camino</h3></figcaption></figure>
-      <figure><img src="img/cocina.webp" srcset="img/cocina-360.webp 360w, img/cocina.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Centrifugador verde para lavar y escurrir lechuga, junto a jitomate, pepino y aguacate picados" width="720" height="720" loading="lazy"><figcaption><h3>Para la cocina de diario</h3></figcaption></figure>
+      <figure><img src="img/lunch-ene.webp" srcset="img/lunch-ene-360.webp 360w, img/lunch-ene.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Dos recipientes para lunch con tres divisiones, uno rosa y uno azul, con sándwich, fruta y verdura" width="720" height="720" loading="lazy"><figcaption><h3>Para el lunch</h3></figcaption></figure>
+      <figure><img src="img/cajon-ene.webp" srcset="img/cajon-ene-360.webp 360w, img/cajon-ene.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Cajón de cocina con recipientes Modular Fresh verde, lila y amarillo acomodados" width="720" height="720" loading="lazy"><figcaption><h3>Para ordenar la cocina</h3></figcaption></figure>
+      <figure><img src="img/botella-ene.webp" srcset="img/botella-ene-360.webp 360w, img/botella-ene.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Botella Eco Twist morada con correa negra sobre una mesa" width="720" height="720" loading="lazy"><figcaption><h3>Para el agua de diario</h3></figcaption></figure>
+      <figure><img src="img/guardar-ene.webp" srcset="img/guardar-ene-360.webp 360w, img/guardar-ene.webp 720w" sizes="(max-width:640px) 46vw, 260px" alt="Lonchera azul encima de un tazón morado con tapa" width="720" height="720" loading="lazy"><figcaption><h3>Para guardar y llevar</h3></figcaption></figure>
     </div>
-    <p class="fine">Escenas ilustrativas: los productos son los del catálogo, tal cual.</p>
+    <p class="fine">Imágenes ilustrativas. Los productos y colores cambian con cada catálogo.</p>
     <!-- CATÁLOGO DIGITAL: la liga real se cambia solo en catalogo.html -->
     <div class="ctas"><a class="btn mg" id="verCatalogo" href="catalogo.html" target="_blank" rel="noopener">Hojea el catálogo digital</a></div>
   </div>
@@ -463,18 +464,24 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
   const f = document.getElementById('f');
   const mark = (id, bad) => document.getElementById(id).classList.toggle('bad', bad);
 
+  let enviando = false;
   f.addEventListener('submit', async e => {
     e.preventDefault();
+    if (enviando) return;   // evita registros dobles si tocan dos veces
     const nombre = document.getElementById('nombre').value.trim();
     const municipio = document.getElementById('muni').value.trim();
     const tel = document.getElementById('whatsapp').value.replace(/\D/g, '').replace(/^521?(?=\d{10}$)/, '');
     const interes = (f.querySelector('input[name=interes]:checked') || {}).value || 'Vender';
     mark('f-nombre', !nombre); mark('f-muni', !municipio); mark('f-tel', tel.length !== 10);
     if (!nombre || !municipio || tel.length !== 10) { f.querySelector('.bad input')?.focus(); return; }
+    enviando = true;
+    const bt = f.querySelector('.sendbtn'); bt.disabled = true; bt.textContent = 'Abriendo WhatsApp…';
 
     const datos = { fecha: new Date().toLocaleString('es-MX'), nombre, municipio, whatsapp: tel, interes, origen };
     const robot = document.getElementById('sitio').value !== '';   // campo trampa: una persona nunca lo ve ni lo llena
-    if (SHEET_URL && !robot) { try { await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(datos) }); } catch (err) {} }
+    if (SHEET_URL && !robot) { // keepalive: se guarda aunque la persona ya se haya ido a WhatsApp; máximo 2.5 s de espera
+      const guardar = fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(datos) }).catch(() => {});
+      await Promise.race([guardar, new Promise(r => setTimeout(r, 2500))]); }
 
     const msg = interes === 'Vender'
       ? `Hola, soy ${nombre} de ${municipio}. Vengo de su página web y quiero saber cómo empezar a vender.`
