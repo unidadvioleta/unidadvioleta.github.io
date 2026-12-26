@@ -22,7 +22,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Unidad Violeta, promotores independientes Tupperware",
 "description":"Tienda de promotores independientes Tupperware en el Centro de Lagos de Moreno. Venta por catálogo y reclutamiento de vendedoras.",
-"telephone":"+52 474 142 1203","email":"unidadvioleta.lagos@gmail.com",
+"url":"https://unidadvioleta.github.io/","image":"https://unidadvioleta.github.io/img/fachada.webp",
 "address":{"@type":"PostalAddress","streetAddress":"Calle Miguel Leandro Guerra 87, Centro","addressLocality":"Lagos de Moreno","addressRegion":"Jalisco","addressCountry":"MX"},
 "openingHoursSpecification":[
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"11:00","closes":"13:30"},
@@ -223,7 +223,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="sitio">No llenar</label><input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="field" id="f-nombre"><label class="l" for="nombre">Tu nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej. Lupita" maxlength="60"><div class="err">Escribe tu nombre.</div></div>
           <div class="field" id="f-muni"><label class="l" for="muni">¿De dónde nos escribes?</label><input id="muni" name="muni" type="text" autocomplete="address-level2" placeholder="Tu ciudad o pueblo" maxlength="50"><div class="err">Escribe tu ciudad o pueblo.</div></div>
-          <div class="field" id="f-tel"><label class="l" for="whatsapp">Tu WhatsApp (10 dígitos)</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 dígitos" maxlength="16"><div class="err">Revisa tu número: deben ser 10 dígitos.</div></div>
+          <div class="field" id="f-tel"><label class="l" for="whatsapp">Tu WhatsApp (10 dígitos)</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10 dígitos" maxlength="24"><div class="err">Revisa tu número: deben ser 10 dígitos.</div></div>
           <div class="field"><span class="l" id="intLbl">Me interesa…</span>
             <div class="chips" role="radiogroup" aria-labelledby="intLbl">
               <input type="radio" name="interes" id="i1" value="Vender" checked><label for="i1">Vender</label>
@@ -420,7 +420,7 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
 {
   // Número del negocio (formato internacional para wa.me)
   const WA = '524741421203';
-  // Dirección de la Apps Script de la hoja de Google (se pega en enero). Vacío = solo abre WhatsApp.
+  // Dirección de la Apps Script de la hoja de Google (conectada el 21 dic 2026). Vacío = solo abre WhatsApp.
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyoH1Lqz8-dSH2QqjCdrH4dnIhwT-qqLVlueU8p8PbUowRcyWMEZI4D-qzyLXn72ndaHw/exec';
 
   // Origen: cada link compartido lleva ?origen=fb / google / qr / estados. WhatsApp no recibe ese dato,
@@ -512,6 +512,11 @@ input[type=text],input[type=tel]{width:100%;min-height:54px;font:16px "Nunito Sa
     let enMarco = true; try { enMarco = window.top !== window.self; } catch (err) {}
     if (!enMarco) setTimeout(() => { location.href = document.getElementById('dwa').href; }, 700);
   });
+
+  // La liga al aviso de privacidad lo abre (si no, se llegaba al renglón cerrado)
+  const abreAviso = () => { if (location.hash === '#aviso') { const a = document.getElementById('aviso'); a.open = true; a.scrollIntoView(); } };
+  addEventListener('hashchange', abreAviso); abreAviso();
+  document.querySelector('a[href="#aviso"]').addEventListener('click', () => { document.getElementById('aviso').open = true; });
 
   // Formato del teléfono mientras escribe: 474 123 4567
   const telIn = document.getElementById('whatsapp');
