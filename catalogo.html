@@ -14,14 +14,24 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Liga directa del catálogo vigente (3 lugares). Se cambia con cada catálogo nuevo: la liga general de Publitas a veces abre uno vencido. TT01: hasta el 24 ene 2027. -->
-<meta http-equiv="refresh" content="0; url=https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1">
-<script>location.replace('https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1');</script>
+<!-- CATÁLOGOS: cada uno se abre solo desde su fecha de inicio (hora del centro de México). Para agregar el siguiente, se pone otro renglón en la lista, sin borrar el vigente.
+     Si todos vencieron, se usa la liga general de Publitas, que a veces abre uno viejo. La liga sin JavaScript (noscript y el enlace de abajo) se cambia cuando empieza el nuevo. -->
+<noscript><meta http-equiv="refresh" content="0; url=https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1"></noscript>
+<script>
+var CATALOGOS = [
+  { desde: '2026-12-28', hasta: '2027-01-24', liga: 'https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1' } // TT01 2027
+];
+var hoy = new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10);
+var vigente = CATALOGOS.filter(function (c) { return c.desde <= hoy && hoy <= c.hasta; }).pop();
+var LIGA = vigente ? vigente.liga : 'https://view.publitas.com/tupperware-mexico';
+location.replace(LIGA);
+</script>
 <style>body{font:18px/1.6 system-ui,sans-serif;text-align:center;padding:48px 20px;color:#3d1a5b}a{color:#c2185b;font-weight:700}</style>
 </head>
 <body>
 <p>Abriendo el catálogo digital…</p>
-<p><a href="https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1">Si no se abre solo, toca aquí</a></p>
+<p><a id="liga" href="https://view.publitas.com/tupperware-mexico/tt01_27_nacional_spread/page/1">Si no se abre solo, toca aquí</a></p>
 <p><a href="./">Volver a Unidad Violeta</a></p>
+<script>document.getElementById('liga').href = LIGA;</script>
 </body>
 </html>
